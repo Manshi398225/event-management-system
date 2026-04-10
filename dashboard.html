@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CloudEvents Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="app-shell">
+  <header class="topbar">
+    <div>
+      <p class="eyebrow">Cloud Event Management System</p>
+      <h1>Organizer Dashboard</h1>
+    </div>
+    <div class="topbar-actions">
+      <span id="cloudStatus" class="status-badge status-loading">Checking Cloud</span>
+      <span id="userBadge" class="user-badge">Guest</span>
+      <button id="logoutButton" type="button" class="secondary-button" onclick="logout()">Logout</button>
+    </div>
+  </header>
+
+  <main class="dashboard-layout">
+    <section class="hero-panel">
+      <div class="hero-copy">
+        <p class="eyebrow">Welcome, User</p>
+        <h2>Manage and explore events easily.</h2>
+        <p>This is the dashboard where users can view events and register. Admin can add events with full details. The system dynamically displays events and stores all data in the cloud.</p>
+      </div>
+      <div class="stats-grid">
+        <article class="stat-card">
+          <span>Total Events</span>
+          <strong id="eventCount">0</strong>
+        </article>
+        <article class="stat-card">
+          <span>Total Registrations</span>
+          <strong id="registrationCount">0</strong>
+        </article>
+        <article class="stat-card">
+          <span>Admin Access</span>
+          <strong id="adminStatus">No</strong>
+        </article>
+        <article class="stat-card">
+          <span>Upcoming Events</span>
+          <strong id="upcomingCount">0</strong>
+        </article>
+      </div>
+    </section>
+
+    <section class="dashboard-grid">
+      <article class="panel form-panel">
+        <div class="panel-heading">
+          <p class="eyebrow">Event Setup</p>
+          <h3>Create New Event</h3>
+        </div>
+        <p class="panel-note">Role-based access is enabled. Only admin can create or edit events.</p>
+        <p class="panel-note">Only admin can create events.</p>
+        <p id="dashboardMessage" class="dashboard-message"></p>
+        <form id="eventForm" class="form-stack">
+          <input type="hidden" id="editingEventId">
+          <input type="text" id="eventName" placeholder="Event name">
+          <input type="date" id="eventDate">
+          <input type="text" id="eventVenue" placeholder="Venue or online link">
+          <input type="text" id="eventCategory" placeholder="Event category">
+          <input type="number" id="eventCapacity" placeholder="Capacity">
+          <textarea id="eventDescription" rows="4" placeholder="Short event description"></textarea>
+          <button id="addEventButton" type="submit" class="primary-button" onclick="addEvent()">Add Event</button>
+        </form>
+      </article>
+
+      <article class="panel registrations-panel">
+        <div class="panel-heading">
+          <p class="eyebrow">Your Activity</p>
+          <h3>My Registrations</h3>
+        </div>
+        <ul id="registrationList" class="registration-list"></ul>
+      </article>
+    </section>
+
+    <section class="dashboard-grid dashboard-grid-secondary">
+      <article class="panel notifications-panel">
+        <div class="panel-heading">
+          <p class="eyebrow">Notifications</p>
+          <h3>Notification Center</h3>
+        </div>
+        <ul id="notificationList" class="notification-list"></ul>
+      </article>
+
+      <article class="panel analytics-panel">
+        <div class="panel-heading">
+          <p class="eyebrow">Admin Dashboard</p>
+          <h3>Event Insights</h3>
+        </div>
+        <div id="analyticsCards" class="analytics-grid"></div>
+      </article>
+    </section>
+
+    <section class="panel events-panel">
+      <div class="panel-heading">
+        <p class="eyebrow">Live Events</p>
+        <h3>Available Events</h3>
+      </div>
+      <p class="panel-note">Click register to participate. Real-time event updates improve visibility for students.</p>
+      <div class="filter-bar">
+        <input type="text" id="searchInput" placeholder="Search event by name">
+        <select id="categoryFilter">
+          <option value="">All categories</option>
+        </select>
+      </div>
+      <div class="events-split">
+        <section>
+          <h4>Upcoming Events</h4>
+          <div id="upcomingEventList" class="event-grid"></div>
+        </section>
+        <section>
+          <h4>Past Events</h4>
+          <div id="pastEventList" class="event-grid"></div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <script src="app-local.js"></script>
+</body>
+</html>
